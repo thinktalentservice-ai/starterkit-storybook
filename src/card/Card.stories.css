@@ -1,0 +1,305 @@
+/* Story chrome — the frame around the specimens, not the specimens. It follows
+   the Scheme toolbar through these variables so the workshop reads as one
+   surface; the cards themselves flip via the package's own tokens. Light is the
+   unqualified default, matching the sibling component workshops. */
+
+.ic-story {
+  --story-ink: #12141f;
+  --story-ink-2: #20243a;
+  --story-body: #626984;
+  --story-muted: #515875;
+  --story-eyebrow: #838c5d;
+  --story-line: rgb(22 25 37 / 0.12);
+  --story-chip-bg: rgb(255 255 255 / 0.72);
+  --story-chip-line: rgb(22 25 37 / 0.1);
+
+  width: 100%;
+  color: var(--story-ink);
+  font-family: var(--font-body, "Plus Jakarta Sans", sans-serif);
+}
+
+[data-theme="dark"] .ic-story {
+  --story-ink: #f0f2ff;
+  --story-ink-2: rgb(240 242 255 / 0.92);
+  --story-body: rgb(240 242 255 / 0.58);
+  --story-muted: rgb(240 242 255 / 0.62);
+  --story-eyebrow: var(--accent, #d0e28c);
+  --story-line: rgb(255 255 255 / 0.1);
+  --story-chip-bg: rgb(255 255 255 / 0.06);
+  --story-chip-line: rgb(255 255 255 / 0.12);
+}
+
+.ic-story__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding: 1.35rem 0 2rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--story-line);
+}
+
+.ic-story__hero::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 0.22rem;
+  content: "";
+  background: linear-gradient(90deg, var(--accent, #d0e28c) 70%, var(--primary, #0099ff) 70%);
+  border-radius: 999px;
+}
+
+.ic-story__eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--story-eyebrow);
+  font: 700 0.67rem/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ic-story__title {
+  margin: 0;
+  color: var(--story-ink);
+  font: 600 clamp(1.65rem, 4vw, 2.8rem) / 1.02 var(--font-heading, "Outfit", sans-serif);
+  letter-spacing: -0.04em;
+}
+
+.ic-story__lede {
+  max-width: 44rem;
+  margin: 0.65rem 0 0;
+  color: var(--story-body);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.ic-story__axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  max-width: 17rem;
+  padding-bottom: 0.2rem;
+}
+
+.ic-story__axes span {
+  padding: 0.38rem 0.56rem;
+  color: var(--story-muted);
+  font: 600 0.64rem/1 var(--font-mono, ui-monospace, monospace);
+  background: var(--story-chip-bg);
+  border: 1px solid var(--story-chip-line);
+  border-radius: 999px;
+}
+
+.ic-story__body {
+  display: grid;
+  gap: 2.4rem;
+  counter-reset: specimen-section;
+}
+
+.ic-story-section {
+  display: grid;
+  gap: 0.85rem;
+  counter-increment: specimen-section;
+}
+
+.ic-story-section__header {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.ic-story-section__header::before {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--story-muted);
+  font: 700 0.6rem/1 var(--font-mono, ui-monospace, monospace);
+  content: counter(specimen-section, decimal-leading-zero);
+  background: var(--story-chip-bg);
+  border: 1px solid var(--story-chip-line);
+  border-radius: 50%;
+}
+
+.ic-story-section__title {
+  margin: 0;
+  color: var(--story-ink-2);
+  font: 650 0.94rem/1.35 var(--font-heading, "Outfit", sans-serif);
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+}
+
+.ic-story-section__description {
+  margin: 0.2rem 0 0;
+  color: var(--story-body);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.ic-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.ic-story-context {
+  position: relative;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 5%, rgb(179 211 53 / 0.3), transparent 34%),
+    radial-gradient(circle at 92% 90%, rgb(0 138 255 / 0.32), transparent 38%),
+    linear-gradient(135deg, #131626, #27284a 52%, #173e64);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.6rem;
+  box-shadow: 0 30px 80px rgb(20 18 40 / 0.2);
+}
+
+.ic-story-context::after {
+  position: absolute;
+  top: -5rem;
+  right: -2rem;
+  width: 14rem;
+  height: 14rem;
+  content: "";
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2rem rgb(255 255 255 / 0.025),
+    0 0 0 4rem rgb(255 255 255 / 0.018);
+}
+
+.ic-story-context .ic-story-section {
+  position: relative;
+  z-index: 1;
+}
+
+.ic-story-context .ic-story-section__header::before {
+  color: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.18);
+}
+
+.ic-story-context .ic-story-section__title {
+  color: #fff;
+}
+
+.ic-story-context .ic-story-section__description {
+  color: rgb(255 255 255 / 0.68);
+}
+
+@media (max-width: 680px) {
+  .ic-story__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ic-story__axes {
+    justify-content: flex-start;
+  }
+}
+
+/* Content classes for the Composition story. They are story scaffolding, not
+   package API: a KPI card is this component plus type choices the product owns,
+   which is exactly why the library does not ship a KpiCard. */
+
+.ic-demo-eyebrow {
+  margin: 0 0 0.75rem;
+  font: 700 0.625rem/1 var(--font-body, "Plus Jakarta Sans", sans-serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.ic-demo-value {
+  margin: 0 0 0.5rem;
+  font: 800 2.25rem/1 var(--font-heading, "Outfit", sans-serif);
+}
+
+.ic-demo-title {
+  margin: 0 0 0.6rem;
+  font: 700 0.95rem/1.3 var(--font-heading, "Outfit", sans-serif);
+}
+
+.ic-demo-sub,
+.ic-demo-body {
+  margin: 0;
+  font: 400 0.8rem/1.65 var(--font-body, "Plus Jakarta Sans", sans-serif);
+  opacity: 0.78;
+}
+
+/* ── Brand comparison ──────────────────────────────────────────────────────
+   Two columns, each scoped to one [data-brand] preset. Everything in here is
+   painted from the BRAND'S OWN tokens rather than the workshop chrome above:
+   the surface, the hairline, the label ink, the dot. That is the point — a
+   column that borrowed the workshop's chrome would show the card colours
+   changing on a backdrop that never does, which reads as a theming bug rather
+   than as two complete brands.
+
+   Every var() keeps a Think-valued fallback, so the columns still render if the
+   generated brand sheet is ever missing. Below the breakpoint they stack; side
+   by side is better, but not at the price of a horizontal scrollbar. */
+
+.ic-story-brands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ic-story-brand {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  min-width: 0;
+  border: 1px solid var(--border, rgb(22 25 37 / 0.12));
+  border-radius: var(--radius-card, 20px);
+  background: var(--card, #ffffff);
+  color: var(--fg1, #1a1d2e);
+}
+
+.ic-story-brand__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-heading, "Outfit", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The brand's --primary rendered as itself. Two brands whose names sit next to
+   each other need a colour cue that is not one of the specimens. */
+.ic-story-brand__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--primary, #0099ff);
+  box-shadow: 0 0 0 3px rgb(var(--primary-channel, 0 153 255) / 0.18);
+}
+
+.ic-story-brand__row {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ic-story-brand__fill {
+  font-family: var(--font-mono, "Geist Mono", monospace);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fg-muted, #6b7188);
+}
+
+/* Tighter than the default specimen grid: these cells hold a bare card, not a
+   card plus its code panel, so 20rem of minimum width would leave one tone per
+   row on a laptop and defeat the comparison. */
+.ic-story-brand .ic-story-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  gap: 0.5rem;
+}

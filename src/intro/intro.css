@@ -1,0 +1,75 @@
+/* Chrome for the demo page the tour stories render into. It reads the theme's
+   tokens, so it follows the brand and scheme toggles. */
+.sb-demo {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--fg1);
+}
+
+.sb-demo header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sb-demo header h1 {
+  margin: 0 auto 0 0;
+  font-size: 18px;
+}
+
+.sb-demo .tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.sb-demo main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+.sb-demo section {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  min-height: 120px;
+}
+
+.sb-demo section h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.sb-demo .alerts,
+.sb-demo .launch {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--primary-solid);
+  color: var(--primary-on-solid);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sb-demo .launch {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--fg1);
+}
+
+.sb-demo .status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fg2);
+}

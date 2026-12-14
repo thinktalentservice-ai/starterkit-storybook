@@ -1,0 +1,12 @@
+.sb-kit-canvas {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  background: var(--background);
+  color: var(--fg1);
+  font-family: var(--font-body);
+}
+
+.docs-story .sb-kit-canvas {
+  min-height: 0;
+}

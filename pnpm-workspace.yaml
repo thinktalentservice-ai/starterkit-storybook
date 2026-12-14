@@ -1,0 +1,8 @@
+# pnpm reads build-script approvals from here.
+allowBuilds:
+  # esbuild ships a platform-specific binary and needs its postinstall to run.
+  esbuild: true
+# pnpm skips releases under a day old unless they are listed here. Delete an entry once it is older.
+minimumReleaseAgeExclude:
+  # published 2026-12-14T05:16Z
+  - '@devopsthink/starterkit-utility-component@0.3.0'
