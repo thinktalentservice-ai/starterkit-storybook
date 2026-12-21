@@ -21,8 +21,8 @@ importers:
         specifier: 2.4.0
         version: 2.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@devopsthink/starterkit-config-util':
-        specifier: 0.6.0
-        version: 0.6.0(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)
+        specifier: 0.6.1
+        version: 0.6.1(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)
       '@devopsthink/starterkit-intro':
         specifier: 0.3.0
         version: 0.3.0(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -211,8 +211,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@devopsthink/starterkit-config-util@0.6.0':
-    resolution: {integrity: sha512-WRlxeg5G4KXxT8RGJ+nR0hQ9pcQxtZTBmGV2ygMu6DgYBMTJS2bGTC76estfwboEr9zipZUxSJKStKIn8o/y2g==}
+  '@devopsthink/starterkit-config-util@0.6.1':
+    resolution: {integrity: sha512-2x0ULe4gVOXhywf/BT1D7BwUdEUMQtrqDHYQ/y8+j29nG5RS6Ea5u5yAcD28dqP2UyffltpQ8zB/Lgek65ppaQ==}
     engines: {node: '>=18'}
     peerDependencies:
       '@devopsthink/starterkit-app-security': '>=1.1.1'
@@ -1782,7 +1782,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@devopsthink/starterkit-config-util@0.6.0(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)':
+  '@devopsthink/starterkit-config-util@0.6.1(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)':
     optionalDependencies:
       '@devopsthink/starterkit-app-security': 1.1.1
       crypto-js: 4.2.0

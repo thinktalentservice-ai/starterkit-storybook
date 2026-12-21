@@ -110,18 +110,20 @@ function EnvJsonDemo() {
 
 export const EnvJson: Story = { render: () => <EnvJsonDemo /> };
 
-/** The request body sent to the Java services: `{"payload":"<base64>"}`, gzip by default or zlib deflate. */
+/** The request body sent to the Java services: `{"payload":"<base64>"}`, gzip by default or zlib deflate; `stringify` off returns the object. */
 function PayloadDemo() {
   const [text, setText] = useState('{"answers":[1,2,3],"user":"demo"}');
   const [method, setMethod] = useState<"gzip" | "deflate">("gzip");
+  const [stringify, setStringify] = useState(true);
   let body: string;
   try {
     const obj: unknown = JSON.parse(text);
-    const request = buildCompressedPayload(obj, method);
+    const built = stringify ? buildCompressedPayload(obj, method, true) : buildCompressedPayload(obj, method, false);
+    const request = typeof built === "string" ? built : JSON.stringify(built);
     const { payload } = JSON.parse(request) as { payload: string };
     const back =
       method === "gzip" ? CompressionUtils.decompressJWT(payload) : CompressionUtils.decompressFflate(payload);
-    body = `body (${request.length} chars):\n${request}\n\nround trip:\n${back}`;
+    body = `returns ${typeof built === "string" ? "a string" : "an object"} (${request.length} chars when serialised):\n${request}\n\nround trip:\n${back}`;
   } catch (error) {
     body = `THROWS: ${(error as Error).message}`;
   }
@@ -136,6 +138,10 @@ function PayloadDemo() {
           <option value="deflate">deflate (zlib)</option>
         </select>
       </Row>
+      <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <input type="checkbox" checked={stringify} onChange={(e) => setStringify(e.target.checked)} />
+        stringify (off returns the <code>{"{ payload }"}</code> object)
+      </label>
       <pre style={out}>{body}</pre>
     </div>
   );
