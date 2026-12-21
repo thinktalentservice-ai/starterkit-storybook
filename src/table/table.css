@@ -10,3 +10,16 @@
 .docs-story .sb-kit-canvas {
   min-height: 0;
 }
+
+/* EditableCell stories: what onSave / onBlank received. */
+.sb-edit-log {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  min-height: 3.2em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  color: var(--fg2);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}

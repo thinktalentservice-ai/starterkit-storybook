@@ -30,8 +30,8 @@ importers:
         specifier: 0.1.1
         version: 0.1.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@devopsthink/starterkit-table':
-        specifier: 0.4.0
-        version: 0.4.0(5a565880281fd5daa52341e80308ff51)
+        specifier: 0.6.0
+        version: 0.6.0(5a565880281fd5daa52341e80308ff51)
       '@devopsthink/starterkit-theme':
         specifier: 1.10.0
         version: 1.10.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -238,8 +238,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@devopsthink/starterkit-table@0.4.0':
-    resolution: {integrity: sha512-qHDHdM7iIAXVa6fhaOe+ncWjAxsySCHFOSRUqWl5XZ1JLxODOUHj+p1p6msmmtVpoKXcE8dBukgzWKLDwBYSCg==}
+  '@devopsthink/starterkit-table@0.6.0':
+    resolution: {integrity: sha512-kdU4EZPmF5HN2ubEYjB7NqqBtwMUCLiB9QMIhfHNoFBj7Ckw8v17gBi9C4/jjO8LHDCeUGdGR11jhYmlaw1u3w==}
     engines: {node: '>=18'}
     peerDependencies:
       '@devopsthink/starterkit-theme': '>=1.7.0'
@@ -1778,7 +1778,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@devopsthink/starterkit-table@0.4.0(5a565880281fd5daa52341e80308ff51)':
+  '@devopsthink/starterkit-table@0.6.0(5a565880281fd5daa52341e80308ff51)':
     dependencies:
       '@devopsthink/starterkit-theme': 1.10.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@emotion/react': 11.14.0(@types/react@19.3.3)(react@19.3.1)

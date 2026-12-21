@@ -132,6 +132,10 @@ type Story = StoryObj<Props>;
 
 export const Default: Story = {};
 
+export const ActionsAlignLeft: Story = {
+  args: { actionsAlign: "left" },
+};
+
 export const BulkActions: Story = {
   args: {
     bulkActions: (rows, clear) => (

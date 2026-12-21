@@ -10,7 +10,7 @@ const config = {
       order: [
         "Introduction",
         "Components",
-        ["Badge", "Button", "Card", "KitTable"],
+        ["Badge", "Button", "Card", "KitTable", "EditableCell"],
         "Shell",
         ["FullLayout", "ProfileMenu", "Brand"],
         "Notification",

@@ -6,3 +6,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   # published 2026-12-14T05:16Z
   - '@devopsthink/starterkit-utility-component@0.3.0'
+  # published 2026-12-21T04:36Z
+  - '@devopsthink/starterkit-table@0.6.0'
