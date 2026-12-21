@@ -15,6 +15,7 @@ const config = {
         ["FullLayout", "ProfileMenu", "Brand"],
         "Notification",
         "Utilities",
+        ["CenteredLoader", "ErrorBoundary", "OfflineOverlay", "ConfigUtil"],
         "Intro",
         ["Overview", "IntroProvider", "IntroTour", "Controls"],
       ],
