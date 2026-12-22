@@ -20,7 +20,7 @@
     "@devopsthink/starterkit-badge-component": "0.3.0",
     "@devopsthink/starterkit-button-component": "2.9.0",
     "@devopsthink/starterkit-card-component": "2.4.0",
-    "@devopsthink/starterkit-config-util": "0.7.0",
+    "@devopsthink/starterkit-config-util": "0.8.0",
     "@devopsthink/starterkit-intro": "0.3.0",
     "@devopsthink/starterkit-layout": "1.10.0",
     "@devopsthink/starterkit-notification-component": "0.1.1",

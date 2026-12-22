@@ -173,7 +173,7 @@ function Editor({ keepAll, onChange }: { keepAll: boolean; onChange: (html: stri
       host.appendChild(target);
       const editor = suneditor.create(target, {
         ...sunEditorExtraOptions,
-        ...(all ? { attributeWhitelist: { "*": "*" } } : {}),
+        ...(all ? {} : { attributeWhitelist: { iframe: "style" } }),
         plugins: [plugins.list, plugins.link, plugins.image, plugins.video],
         buttonList: [["bold", "italic", "underline", "list", "link", "image", "video", "codeView"]],
         image: { ...sunEditorExtraOptions.image, createFileInput: false },
@@ -198,14 +198,14 @@ function Editor({ keepAll, onChange }: { keepAll: boolean; onChange: (html: stri
 
 /** The shared SunEditor v3 options in a real editor, and what the attribute filter leaves of the sample. */
 function SunEditorDemo() {
-  const [keepAll, setKeepAll] = useState(false);
+  const [keepAll, setKeepAll] = useState(true);
   const [html, setHtml] = useState("");
   return (
     <div style={card}>
       <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <input type="checkbox" checked={keepAll} onChange={(e) => setKeepAll(e.target.checked)} />
         <span>
-          keep every attribute (<code>{'attributeWhitelist: { "*": "*" }'}</code>)
+          keep every attribute (the default; off passes <code>{'attributeWhitelist: { iframe: "style" }'}</code>)
         </span>
       </label>
       <Editor key={String(keepAll)} keepAll={keepAll} onChange={setHtml} />

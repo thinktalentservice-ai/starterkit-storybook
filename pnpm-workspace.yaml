@@ -4,5 +4,5 @@ allowBuilds:
   esbuild: true
 # pnpm skips releases under a day old unless they are listed here. Delete an entry once it is older.
 minimumReleaseAgeExclude:
-  # published 2026-12-22T19:46Z
-  - '@devopsthink/starterkit-config-util@0.7.0'
+  # published 2026-12-22T20:07Z
+  - '@devopsthink/starterkit-config-util@0.8.0'
