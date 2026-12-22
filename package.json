@@ -20,7 +20,7 @@
     "@devopsthink/starterkit-badge-component": "0.3.0",
     "@devopsthink/starterkit-button-component": "2.9.0",
     "@devopsthink/starterkit-card-component": "2.4.0",
-    "@devopsthink/starterkit-config-util": "0.6.1",
+    "@devopsthink/starterkit-config-util": "0.7.0",
     "@devopsthink/starterkit-intro": "0.3.0",
     "@devopsthink/starterkit-layout": "1.10.0",
     "@devopsthink/starterkit-notification-component": "0.1.1",
@@ -43,7 +43,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "reactstrap": "9.2.3",
-    "simplebar-react": "3.3.2"
+    "simplebar-react": "3.3.2",
+    "suneditor": "3.4.3"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "11.0.5",

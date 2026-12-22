@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
@@ -14,7 +14,11 @@ import {
   unknownKeys,
 } from "@devopsthink/starterkit-config-util/env-json";
 import { buildCompressedPayload } from "@devopsthink/starterkit-config-util/payload";
+import { sunEditorExtraOptions } from "@devopsthink/starterkit-config-util/suneditor";
 import { CompressionUtils } from "@devopsthink/starterkit-app-security";
+import "suneditor/css/editor";
+import "suneditor/css/contents";
+import "./suneditor.css";
 
 /*
  * config-util is a mechanism library with no UI, so each story is a live form around
@@ -110,11 +114,11 @@ function EnvJsonDemo() {
 
 export const EnvJson: Story = { render: () => <EnvJsonDemo /> };
 
-/** The request body sent to the Java services: `{"payload":"<base64>"}`, gzip by default or zlib deflate; `stringify` off returns the object. */
+/** The request body sent to the Java services: `{"payload":"<base64>"}`, gzip by default or zlib deflate. The `{ payload }` object is the default; `stringify` returns the string. */
 function PayloadDemo() {
   const [text, setText] = useState('{"answers":[1,2,3],"user":"demo"}');
   const [method, setMethod] = useState<"gzip" | "deflate">("gzip");
-  const [stringify, setStringify] = useState(true);
+  const [stringify, setStringify] = useState(false);
   let body: string;
   try {
     const obj: unknown = JSON.parse(text);
@@ -140,7 +144,7 @@ function PayloadDemo() {
       </Row>
       <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <input type="checkbox" checked={stringify} onChange={(e) => setStringify(e.target.checked)} />
-        stringify (off returns the <code>{"{ payload }"}</code> object)
+        stringify (off, the default, returns the <code>{"{ payload }"}</code> object)
       </label>
       <pre style={out}>{body}</pre>
     </div>
@@ -148,6 +152,70 @@ function PayloadDemo() {
 }
 
 export const CompressedPayload: Story = { render: () => <PayloadDemo /> };
+
+const SAMPLE_HTML =
+  '<p style="color:#d6336c" id="intro">Inline colour and an id</p><p><strong>Bold</strong> and <a href="https://example.com">a link</a></p>';
+
+/** Seeded once at mount; the parent remounts it with `key` to start again. */
+function Editor({ keepAll, onChange }: { keepAll: boolean; onChange: (html: string) => void }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const setupRef = useRef({ keepAll, onChange });
+
+  useEffect(() => {
+    const host = hostRef.current;
+    let destroy: (() => void) | undefined;
+    let cancelled = false;
+    void import("suneditor").then(({ default: suneditor, plugins }) => {
+      if (cancelled || !host) return;
+      const { keepAll: all, onChange: emit } = setupRef.current;
+      // SunEditor hides its target and adds siblings, so React must not own the node.
+      const target = document.createElement("textarea");
+      host.appendChild(target);
+      const editor = suneditor.create(target, {
+        ...sunEditorExtraOptions,
+        ...(all ? { attributeWhitelist: { "*": "*" } } : {}),
+        plugins: [plugins.list, plugins.link, plugins.image, plugins.video],
+        buttonList: [["bold", "italic", "underline", "list", "link", "image", "video", "codeView"]],
+        image: { ...sunEditorExtraOptions.image, createFileInput: false },
+        minHeight: "140px",
+        value: SAMPLE_HTML,
+        events: {
+          onload: ({ $ }) => emit($.html.get() as string),
+          onChange: ({ data }) => emit(data),
+        },
+      });
+      destroy = () => editor.destroy();
+    });
+    return () => {
+      cancelled = true;
+      destroy?.();
+      host?.replaceChildren();
+    };
+  }, []);
+
+  return <div ref={hostRef} />;
+}
+
+/** The shared SunEditor v3 options in a real editor, and what the attribute filter leaves of the sample. */
+function SunEditorDemo() {
+  const [keepAll, setKeepAll] = useState(false);
+  const [html, setHtml] = useState("");
+  return (
+    <div style={card}>
+      <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <input type="checkbox" checked={keepAll} onChange={(e) => setKeepAll(e.target.checked)} />
+        <span>
+          keep every attribute (<code>{'attributeWhitelist: { "*": "*" }'}</code>)
+        </span>
+      </label>
+      <Editor key={String(keepAll)} keepAll={keepAll} onChange={setHtml} />
+      <pre style={out}>{`loaded:\n${SAMPLE_HTML}\n\nsaved:\n${html}`}</pre>
+      <pre style={out}>{`sunEditorExtraOptions = ${JSON.stringify(sunEditorExtraOptions, null, 2)}`}</pre>
+    </div>
+  );
+}
+
+export const SunEditorOptions: Story = { render: () => <SunEditorDemo /> };
 
 const SAMPLES = ["true", "TRUE", "yes", "1", "on", "false", "0", "", "off", "nope", "42", "3.5x"];
 

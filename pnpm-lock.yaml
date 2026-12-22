@@ -21,8 +21,8 @@ importers:
         specifier: 2.4.0
         version: 2.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@devopsthink/starterkit-config-util':
-        specifier: 0.6.1
-        version: 0.6.1(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)
+        specifier: 0.7.0
+        version: 0.7.0(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)
       '@devopsthink/starterkit-intro':
         specifier: 0.3.0
         version: 0.3.0(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -92,6 +92,9 @@ importers:
       simplebar-react:
         specifier: 3.3.2
         version: 3.3.2(react@19.3.1)
+      suneditor:
+        specifier: 3.4.3
+        version: 3.4.3
     devDependencies:
       '@storybook/addon-a11y':
         specifier: 11.0.5
@@ -211,8 +214,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@devopsthink/starterkit-config-util@0.6.1':
-    resolution: {integrity: sha512-2x0ULe4gVOXhywf/BT1D7BwUdEUMQtrqDHYQ/y8+j29nG5RS6Ea5u5yAcD28dqP2UyffltpQ8zB/Lgek65ppaQ==}
+  '@devopsthink/starterkit-config-util@0.7.0':
+    resolution: {integrity: sha512-007Zh6YLfAbEF1lPqdQtZwTwiAvpePTgVla760MjUnXC+0u2NTuWNQuh0ekg7S2NwzMt7YtOZrBq/lPFwLyHRw==}
     engines: {node: '>=18'}
     peerDependencies:
       '@devopsthink/starterkit-app-security': '>=1.1.1'
@@ -1610,6 +1613,10 @@ packages:
   stylis@4.2.0:
     resolution: {integrity: sha512-Orov6g6BB1sDfYgzWfTHDOxamtX1bE/zo104Dh9e6fqJ3PooipYyfJ0pUmrZO2wAvO8YbEyeFrkV91XTsGMSrw==}
 
+  suneditor@3.4.3:
+    resolution: {integrity: sha512-j92HO5IONjqUmFxbu80U0bmgrJ2ALmrpy3JcgXEis97TDAnYRjkXBZcDBkX/gWyhiOoBLlC1kqcUxP2DTIoIFw==}
+    engines: {node: '>=14.0.0'}
+
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
@@ -1782,7 +1789,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@devopsthink/starterkit-config-util@0.6.1(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)':
+  '@devopsthink/starterkit-config-util@0.7.0(@devopsthink/starterkit-app-security@1.1.1)(crypto-js@4.2.0)':
     optionalDependencies:
       '@devopsthink/starterkit-app-security': 1.1.1
       crypto-js: 4.2.0
@@ -2902,6 +2909,8 @@ snapshots:
       - react
 
   stylis@4.2.0: {}
+
+  suneditor@3.4.3: {}
 
   supports-preserve-symlinks-flag@1.0.0: {}
 

@@ -1,0 +1,51 @@
+/* SunEditor's colours from the starterkit-theme tokens, so it follows both header toggles.
+ * Global on purpose: SunEditor mounts its dialogs and menus on <body>.
+ * The class is repeated to outrank SunEditor's own sheet, which may load later. */
+.sun-editor.sun-editor,
+.sun-editor-editable.sun-editor-editable {
+  --se-main-font-family: var(--font-body), system-ui, sans-serif;
+  --se-content-font-family: var(--font-body), system-ui, sans-serif;
+  --se-codeview-font-family: var(--font-mono), ui-monospace, monospace;
+
+  --se-caret-color: var(--fg1);
+  --se-placeholder-color: var(--fg-muted);
+  --se-edit-font-color: var(--fg1);
+  --se-edit-background-color: var(--surface);
+  --se-edit-background-pre: var(--surface-elevated);
+  --se-edit-border-light: var(--border);
+  --se-edit-border-dark: var(--border);
+  --se-edit-border-table: var(--border);
+  --se-edit-hr-color: var(--border);
+  --se-edit-anchor: var(--secondary);
+  --se-edit-hover: var(--hover-overlay);
+
+  --se-main-out-color: var(--border);
+  --se-main-color: var(--fg1);
+  --se-main-font-color: var(--fg1);
+  --se-main-background-color: var(--surface);
+  --se-main-divider-color: var(--border);
+  --se-main-border-color: var(--border);
+  --se-statusbar-font-color: var(--fg2);
+  --se-code-view-color: var(--fg1);
+  --se-code-view-background-color: var(--surface-elevated);
+
+  --se-hover-color: var(--fg1);
+  --se-hover-light-color: var(--hover-overlay);
+  --se-select-menu-hover-bg: var(--hover-overlay);
+  --se-active-light4-color: var(--primary-bg);
+  --se-active-light5-color: var(--primary-bg);
+  --se-active-dark3-color: var(--primary-text);
+  --se-active-dark5-color: var(--primary-solid);
+  --se-active-hover-color: var(--primary-solid-hover);
+  --se-btn-primary-color: var(--primary-on-solid);
+
+  --se-dropdown-font-color: var(--fg1);
+  --se-controller-background-color: var(--surface-elevated);
+  --se-controller-border-color: var(--border);
+  --se-controller-color: var(--fg1);
+  --se-modal-background-color: var(--surface);
+  --se-modal-color: var(--fg1);
+  --se-modal-border-color: var(--border);
+  --se-modal-anchor-color: var(--secondary);
+  --se-table-picker-highlight-color: var(--primary-bg);
+}
